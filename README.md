@@ -120,7 +120,7 @@ mosquitto_pub -h broker.connectmq.com -p 1883 -t "your-project/sensors/temperatu
 | --- | --- | --- | --- | --- |
 | **Free** | $0 — no credit card | 10,000 in total (one-time) | 5 | 256 KB |
 | **Basic** | $39/mo | 1,000,000 / month | 100 | 256 KB |
-| **Scale** | $199/mo | 10,000,000 / month | 1,000 | 1 MB |
+| **Scale** | $199/mo | 10,000,000 / month | 1,000 | 256 KB |
 
 Basic and Scale are billed monthly: cancel anytime, 30-day money-back guarantee. Prices in USD, excluding VAT.
 
