@@ -16,7 +16,7 @@ Connect sensors, machines, vehicles and apps without running a single server.
   <img src="assets/connectmq-website.png" alt="ConnectMQ — managed MQTT broker: connect sensors, PLC gateways, vehicles and smart homes to dashboards, backends, mobile apps and data platforms" width="900">
 </a>
 
-**[Start free](https://app.connectmq.com/signup?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=hero)** · [Pricing](https://connectmq.com/pricing/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=hero) · [Code samples](https://github.com/connectmq/mqtt-code-samples) · [Free public broker](https://connectmq.com/public-mqtt-broker/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=hero) · [Run in your cloud (BYOC)](https://github.com/connectmq/connectmq-broker-docker) · [Migration skills](#mqtt-broker-migration-skills-for-ai-agents)
+**[Start free](https://app.connectmq.com/signup?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=hero)** · [Pricing](https://connectmq.com/pricing/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=hero) · [Code samples](https://github.com/connectmq/mqtt-code-samples) · [Free public broker](https://connectmq.com/public-mqtt-broker/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=hero) · [AI agents & MCP](#connect-ai-agents-to-your-devices) · [Public API](#public-rest-api) · [Run in your cloud (BYOC)](https://github.com/connectmq/connectmq-broker-docker) · [Migration skills](#mqtt-broker-migration-skills-for-ai-agents)
 
 </div>
 
@@ -33,6 +33,7 @@ Connect sensors, machines, vehicles and apps without running a single server.
 | 🏭 **ISA-95 topic organisation** | Organise topics the way your plant is organised — enterprise, site, area, line, equipment. |
 | 🔔 **Rules & alerts** | Turn thresholds on JSON payload fields into alerts, with message templates, browser notifications and an audit log. |
 | 🧊 **3D Digital Twin** | Bind machines to their MQTT topics and see your factory in 3D, live. |
+| 🤖 **AI agents & Public API** | Connect ChatGPT, Claude, Gemini, Cursor and other agents to your devices through the [MCP server](https://docs.connectmq.com/agentic-ai/overview), or automate from your own code with the [REST API](https://docs.connectmq.com/api/). |
 | 🔌 **Standard MQTT, no lock-in** | MQTT 3.1.1 and MQTT 5 over TCP, TLS and WebSockets. Use any MQTT client — no SDK required. |
 
 ## A look inside ConnectMQ
@@ -59,6 +60,77 @@ In under three minutes: create device credentials, add MQTT topics, stream live 
 1. **[Create a free account](https://app.connectmq.com/signup?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=steps)** — the Free plan needs no credit card.
 2. **Create a broker** and copy its host, username and password from the dashboard.
 3. **Connect your device** with any MQTT client — pick your language in the [code samples](https://github.com/connectmq/mqtt-code-samples).
+
+## Connect AI agents to your devices
+
+Your devices can talk to AI agents, and AI agents can talk to your devices, through ConnectMQ. Agents read live sensor values, listen for alerts and send commands to machines over MQTT. They use the broker you already have, with an API key you control.
+
+<p align="center"><a href="https://docs.connectmq.com/agentic-ai/architecture"><b>Agentic AI architecture →</b></a></p>
+
+| | |
+| --- | --- |
+| 🤖 **MCP server** | `https://mcp.connectmq.com/mcp`: 44 tools to list devices and topics, publish and read messages, wait for alerts, and manage credentials, ACL rules, alert rules and webhooks. [Docs](https://docs.connectmq.com/agentic-ai/mcp-server) |
+| 🔑 **API keys** | Create one in the [console](https://app.connectmq.com/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=agents): profile menu at the top right → **API keys & AI agents**. Read-only or read-and-write, with an optional expiry, and you can revoke a key at any time. [Docs](https://docs.connectmq.com/agentic-ai/api-keys) |
+| 🧭 **Setup guides per agent** | [ChatGPT](https://docs.connectmq.com/agentic-ai/agents/chatgpt) · [Claude](https://docs.connectmq.com/agentic-ai/agents/claude) · [Gemini](https://docs.connectmq.com/agentic-ai/agents/gemini) · [Claude Code](https://docs.connectmq.com/agentic-ai/agents/claude-code) · [Cursor](https://docs.connectmq.com/agentic-ai/agents/cursor) · [Codex](https://docs.connectmq.com/agentic-ai/agents/codex) · [Grok Build](https://docs.connectmq.com/agentic-ai/agents/grok-build) · [DeepSeek](https://docs.connectmq.com/agentic-ai/agents/deepseek) · [Perplexity Computer](https://docs.connectmq.com/agentic-ai/agents/perplexity-computer) · [Manus](https://docs.connectmq.com/agentic-ai/agents/manus) · [Any MCP client](https://docs.connectmq.com/agentic-ai/agents/mcp-server) · [all agents](https://docs.connectmq.com/agentic-ai/overview) |
+
+Add it to Claude Code in one line:
+
+```bash
+claude mcp add --transport http connectmq https://mcp.connectmq.com/mcp \
+  --header "Authorization: Bearer cmqk_your_key"
+```
+
+Or in any MCP client that takes a JSON config (Cursor, Claude Desktop, VS Code and others):
+
+```json
+{
+  "mcpServers": {
+    "connectmq": {
+      "url": "https://mcp.connectmq.com/mcp",
+      "headers": { "Authorization": "Bearer cmqk_your_key" }
+    }
+  }
+}
+```
+
+For clients that only accept a URL, use `https://mcp.connectmq.com/mcp/cmqk_your_key` and keep that URL secret.
+
+Then ask your agent, for example: *"Which devices are offline right now?"*, *"Watch for alerts on line 1 and tell me what caused them"* or *"Send `{"action":"stop"}` to press 8"*.
+
+## Public REST API
+
+Do everything from your own scripts, backends and automation tools: the same API key works for the [ConnectMQ Public API](https://docs.connectmq.com/api/) at `https://api.connectmq.com/v1`.
+
+```bash
+export CONNECTMQ_API_KEY=cmqk_your_key
+
+# Online devices
+curl "https://api.connectmq.com/v1/clients?state=online" -H "Authorization: Bearer $CONNECTMQ_API_KEY"
+
+# Publish a command over MQTT
+curl https://api.connectmq.com/v1/messages/publish \
+  -H "Authorization: Bearer $CONNECTMQ_API_KEY" -H "Content-Type: application/json" \
+  -d '{"topic":"acme/line1/press-08/cmd","json":{"action":"stop"},"qos":1}'
+
+# Listen to a topic filter for 10 seconds
+curl https://api.connectmq.com/v1/messages/read \
+  -H "Authorization: Bearer $CONNECTMQ_API_KEY" -H "Content-Type: application/json" \
+  -d '{"filter":"acme/#","seconds":10}'
+```
+
+| Area | What you can do | Docs |
+| --- | --- | --- |
+| Account & usage | Workspace, plan and quota usage | [Account](https://docs.connectmq.com/api/account) |
+| Brokers & credentials | List brokers, create, reveal and delete MQTT credentials | [Brokers](https://docs.connectmq.com/api/brokers) |
+| Clients | Online and offline devices, connection history | [Clients](https://docs.connectmq.com/api/clients) |
+| Topics | Topic tree with last values, add and delete topics, digital twin bindings | [Topics](https://docs.connectmq.com/api/topics) |
+| Messages | Publish, read for a few seconds, or stream (Server-Sent Events) | [Messages](https://docs.connectmq.com/api/messages) |
+| Access control | ACL settings and rules, check a publish or subscribe | [ACL](https://docs.connectmq.com/api/acl) |
+| Alerts | Alert rules, alerts, long-poll for new alerts, mark read or archived | [Alerts](https://docs.connectmq.com/api/alerts) |
+| Notification channels | Webhook channels for alert notifications | [Channels](https://docs.connectmq.com/api/notification-channels) |
+| Webhooks | Signed HTTP callbacks for workspace events | [Webhooks](https://docs.connectmq.com/api/webhooks) |
+
+Interactive reference: [api.connectmq.com/docs](https://api.connectmq.com/docs) · OpenAPI 3: [api.connectmq.com/openapi/v1.json](https://api.connectmq.com/openapi/v1.json)
 
 ## Code samples
 
@@ -168,6 +240,8 @@ Install in Claude Code, for example: `/plugin marketplace add connectmq/hivemq-m
 
 ## Learn more
 
+- 🤖 [Agentic AI & MCP server](https://docs.connectmq.com/agentic-ai/overview)
+- 🧾 [Public API reference](https://docs.connectmq.com/api/)
 - 📘 [Developer quickstart](https://connectmq.com/developers/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=learn)
 - 🔐 [Security](https://connectmq.com/security/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=learn)
 - 🔌 [Connectivity](https://connectmq.com/connectivity/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=learn)
@@ -188,5 +262,7 @@ Install in Claude Code, for example: `/plugin marketplace add connectmq/hivemq-m
   <a href="https://app.connectmq.com/signup?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=footer">Start free</a> ·
   <a href="https://connectmq.com/why-connectmq/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=footer">Why ConnectMQ</a> ·
   <a href="https://github.com/connectmq/mqtt-code-samples">Code samples</a> ·
+  <a href="https://docs.connectmq.com/agentic-ai/overview">AI agents</a> ·
+  <a href="https://docs.connectmq.com/api/">Public API</a> ·
   <a href="https://github.com/connectmq/connectmq-broker-docker">BYOC / Docker</a>
 </p>
