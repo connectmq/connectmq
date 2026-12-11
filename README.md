@@ -130,6 +130,12 @@ curl https://api.connectmq.com/v1/messages/read \
 | Notification channels | Webhook channels for alert notifications | [Channels](https://docs.connectmq.com/api/notification-channels) |
 | Webhooks | Signed HTTP callbacks for workspace events | [Webhooks](https://docs.connectmq.com/api/webhooks) |
 
+Good to know:
+
+- **Publishing is fast.** The API keeps one connection per credential open while you publish (client ID `<credential client ID>_api`), so after the first call a publish takes about 0.1 s. Reads use `<credential client ID>_api-r1`. These connections are hidden from the device list unless you pass `includeApi=true`.
+- **Alert rules** take effect within about 30 seconds. Their conditions and messages use JSON payload fields such as `{temperature}`.
+- **Webhooks** send `alert.raised`, `client.connected` and `client.disconnected` events to your HTTPS endpoint, signed with HMAC-SHA256 (`X-ConnectMQ-Signature`).
+
 Interactive reference: [api.connectmq.com/docs](https://api.connectmq.com/docs) · OpenAPI 3: [api.connectmq.com/openapi/v1.json](https://api.connectmq.com/openapi/v1.json)
 
 ## Code samples
