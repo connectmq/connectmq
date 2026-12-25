@@ -200,6 +200,8 @@ mosquitto_pub -h broker.connectmq.com -p 1883 -t "your-project/sensors/temperatu
 | **Basic** | $39/mo | 1,000,000 / month | 100 | 256 KB |
 | **Scale** | $199/mo | 10,000,000 / month | 1,000 | 256 KB |
 
+Every plan includes dashboards, broker-side alert rules (Free 5, Basic 50, Scale unlimited) and topic insights: the 14-day usual range of each numeric field with one-tap alert suggestions (Free: up to 10 fields). Basic and Scale add per-topic ACL, 30-minute message history, ConnectMQ Edge, client certificates (mTLS), SSO and the audit log.
+
 Basic and Scale are billed monthly: cancel anytime, 30-day money-back guarantee. Prices in USD, excluding VAT.
 
 See all details on the [pricing page](https://connectmq.com/pricing/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=plans).
