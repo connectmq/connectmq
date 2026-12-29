@@ -4,7 +4,7 @@
 
 ### Connect every device. Run zero brokers.
 
-A private, secure **managed MQTT broker** in minutes — with live dashboards, rules and alerts built in.<br>
+A private, secure **managed MQTT broker** in minutes — with live dashboards, rules and alerts, and human oversight for AI agents built in.<br>
 Connect sensors, machines, vehicles and apps without running a single server.
 
 [![Website](https://img.shields.io/badge/website-connectmq.com-84cc16)](https://connectmq.com/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=badge)
@@ -31,21 +31,26 @@ Connect sensors, machines, vehicles and apps without running a single server.
 | 🛡️ **Per-topic access control (ACL)** | Decide which client may publish or subscribe to which topic — per username or client ID, with `${clientid}` / `${username}` placeholders. |
 | 📊 **Live dashboards** | See every device and connection: online status, last values, message rates and connection history. |
 | 🏭 **ISA-95 topic organisation** | Organise topics the way your plant is organised — enterprise, site, area, line, equipment. |
-| 🔔 **Rules & alerts** | Turn thresholds on JSON payload fields into alerts, with message templates, browser notifications and an audit log. |
+| 🔔 **Rules & alerts** | Threshold and anomaly rules on JSON payload fields, evaluated on the broker 24/7, with suggestions from each field's 14-day usual range. Alerts go to e-mail, signed webhooks, **Slack**, **Microsoft Teams** and **Telegram**. |
 | 🧊 **3D Digital Twin** | Bind machines to their MQTT topics and see your factory in 3D, live. |
 | 🤖 **AI agents & Public API** | Connect ChatGPT, Claude, Gemini, Cursor and other agents to your devices through the [MCP server](https://docs.connectmq.com/agentic-ai/overview), or automate from your own code with the [REST API](https://docs.connectmq.com/api/). |
+| 🛡️ **Human approvals & AI governance** | [Approval rules](https://docs.connectmq.com/agentic-ai/approvals) allow, hold for 1–3 people or deny each AI agent change by action, MQTT topic and payload value — enforced by the API and the broker. Two-person rule, operator groups, escalation and hash-chained evidence packs support the [EU AI Act and IEC 62443](https://docs.connectmq.com/agentic-ai/ai-governance). |
 | 🔌 **Standard MQTT, no lock-in** | MQTT 3.1.1 and MQTT 5 over TCP, TLS and WebSockets. Use any MQTT client — no SDK required. |
 
 ## A look inside ConnectMQ
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://connectmq.com/monitoring/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/dashboard.png" alt="ConnectMQ dashboard: broker status, ISA-95 topic tree and live value cards with sparklines for every topic" width="100%"></a><br><b>Live dashboard</b> — broker status, ISA-95 topic tree and a live card for every topic</td>
-    <td width="50%" valign="top"><a href="https://connectmq.com/digital-twin/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/digital-twin.png" alt="ConnectMQ 3D Digital Twin: machines bound to their MQTT topics with live telemetry" width="100%"></a><br><b>3D Digital Twin</b> — machines bound to their MQTT topics, telemetry on the equipment</td>
+    <td width="50%" valign="top"><a href="https://connectmq.com/monitoring/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/dashboard.png" alt="ConnectMQ dashboard with the grouped left menu: broker status, active topics, unacknowledged alerts and live topic cards with each field's 14-day usual range and suggested alert rules" width="100%"></a><br><b>Live dashboard</b> — a live card for every topic, with each field's 14-day usual range and a suggested alert rule</td>
+    <td width="50%" valign="top"><a href="https://connectmq.com/digital-twin/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/digital-twin.png" alt="ConnectMQ Digital Twin for a fleet workspace: 3D trucks and vans on a map, each bound to its MQTT telemetry topic" width="100%"></a><br><b>3D Digital Twin</b> — every topic becomes a component of a live 3D scene that follows your use case</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://connectmq.com/rules-alerts/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/rules.png" alt="ConnectMQ alert rules: conditions on JSON payload fields with message templates" width="100%"></a><br><b>Rules</b> — thresholds on JSON payload fields, such as <code>{temp} &gt; 70</code></td>
-    <td width="50%" valign="top"><a href="https://connectmq.com/rules-alerts/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/alerts.png" alt="ConnectMQ triggered alerts: audit log with the exact payload that caused each alert" width="100%"></a><br><b>Alerts</b> — audit log with the exact payload, plus browser notifications</td>
+    <td width="50%" valign="top"><a href="https://connectmq.com/rules-alerts/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=gallery"><img src="assets/rules.png" alt="ConnectMQ Alert Rules page: threshold rules such as {speed} > 110 with cooldown, notification channels, assignee and message template" width="100%"></a><br><b>Rules</b> — thresholds on JSON payload fields, such as <code>{speed} &gt; 110</code>, evaluated on the broker</td>
+    <td width="50%" valign="top"><a href="https://docs.connectmq.com/console/topic-insights"><img src="assets/suggestions.png" alt="ConnectMQ Alert suggestions: suggested rules per topic, such as voltage usual 24.0–24.8 V, Alert above 25.2 V, with Edit and Not now" width="100%"></a><br><b>Alert suggestions</b> — rules suggested from each field's usual range, created with one tap</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://docs.connectmq.com/agentic-ai/approvals#approval-rules"><img src="assets/human-approvals.png" alt="ConnectMQ Human Approvals, Approval Rules tab: factory templates with risk classes and the Try the rules box" width="100%"></a><br><b>Human approvals</b> — approval rules for AI agent changes, with factory templates and risk classes</td>
+    <td width="50%" valign="top"><a href="https://docs.connectmq.com/agentic-ai/ai-governance#evidence-packs"><img src="assets/evidence-packs.png" alt="ConnectMQ Human Approvals, Evidence tab: export JSON, CSV or PDF, verify a file, export history with chain status and retention" width="100%"></a><br><b>Evidence packs</b> — JSON, CSV and PDF exports with a SHA-256 hash chain</td>
   </tr>
 </table>
 
@@ -58,7 +63,7 @@ In under three minutes: create device credentials, add MQTT topics, stream live 
 ## Get started in 3 steps
 
 1. **[Create a free account](https://app.connectmq.com/signup?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=steps)** — the Free plan needs no credit card.
-2. **Create a broker** and copy its host, username and password from the dashboard.
+2. **Get your broker:** pick a use case and ConnectMQ creates it; copy the host, username and password (later: **AI & integrations → MQTT Connection**).
 3. **Connect your device** with any MQTT client — pick your language in the [code samples](https://github.com/connectmq/mqtt-code-samples).
 
 ## Connect AI agents to your devices
@@ -69,8 +74,10 @@ Your devices can talk to AI agents, and AI agents can talk to your devices, thro
 
 | | |
 | --- | --- |
-| 🤖 **MCP server** | `https://mcp.connectmq.com/mcp`: 44 tools to list devices and topics, publish and read messages, wait for alerts, and manage credentials, ACL rules, alert rules and webhooks. [Docs](https://docs.connectmq.com/agentic-ai/mcp-server) |
-| 🔑 **API keys** | Create one in the [console](https://app.connectmq.com/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=agents): profile menu at the top right → **API keys & AI agents**. Read-only or read-and-write, with an optional expiry, and you can revoke a key at any time. [Docs](https://docs.connectmq.com/agentic-ai/api-keys) |
+| 🤖 **MCP server** | `https://mcp.connectmq.com/mcp`: 65 tools to list devices and topics, publish and read messages, wait for and investigate alerts, read topic insights, check approval rules, and manage credentials, client certificates, ACL rules, alert rules, notification channels and webhooks. [Docs](https://docs.connectmq.com/agentic-ai/mcp-server) |
+| 🔑 **API keys** | Create one in the [console](https://app.connectmq.com/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=agents): **AI & integrations → API keys** in the left menu. Read-only (the default) or read-and-write, with an optional expiry and a human approval policy; you can revoke a key at any time. [Docs](https://docs.connectmq.com/agentic-ai/api-keys) |
+| 🛡️ **Human approval** | Approval rules **allow**, **approve** (1–3 different people) or **deny** each change by action, MQTT topic and payload value. Agents pass a `reason`; approvers see it next to the current and requested value. AI agent MQTT credentials are held to the same rules by the broker (`0x87`). Requests reach e-mail, Slack, Teams, Telegram or webhooks, with escalation. [Docs](https://docs.connectmq.com/agentic-ai/approvals) · [AI governance for IoT/OT](https://docs.connectmq.com/agentic-ai/ai-governance) |
+| 📄 **llms.txt** | [docs.connectmq.com/llms.txt](https://docs.connectmq.com/llms.txt): the docs as an index for AI tools, plus `llms-full.txt` and every page as Markdown. [Docs](https://docs.connectmq.com/agentic-ai/llms-txt) |
 | 🧭 **Setup guides per agent** | [ChatGPT](https://docs.connectmq.com/agentic-ai/agents/chatgpt) · [Claude](https://docs.connectmq.com/agentic-ai/agents/claude) · [Gemini](https://docs.connectmq.com/agentic-ai/agents/gemini) · [Claude Code](https://docs.connectmq.com/agentic-ai/agents/claude-code) · [Cursor](https://docs.connectmq.com/agentic-ai/agents/cursor) · [Codex](https://docs.connectmq.com/agentic-ai/agents/codex) · [Grok Build](https://docs.connectmq.com/agentic-ai/agents/grok-build) · [DeepSeek](https://docs.connectmq.com/agentic-ai/agents/deepseek) · [Perplexity Computer](https://docs.connectmq.com/agentic-ai/agents/perplexity-computer) · [Manus](https://docs.connectmq.com/agentic-ai/agents/manus) · [Any MCP client](https://docs.connectmq.com/agentic-ai/agents/mcp-server) · [all agents](https://docs.connectmq.com/agentic-ai/overview) |
 
 Add it to Claude Code in one line:
@@ -96,6 +103,8 @@ Or in any MCP client that takes a JSON config (Cursor, Claude Desktop, VS Code a
 For clients that only accept a URL, use `https://mcp.connectmq.com/mcp/cmqk_your_key` and keep that URL secret.
 
 Then ask your agent, for example: *"Which devices are offline right now?"*, *"Watch for alerts on line 1 and tell me what caused them"* or *"Send `{"action":"stop"}` to press 8"*.
+
+Commands go to real machines, so risky changes can wait for a person: the API answers `202 ApprovalRequired`, people decide in the console (**AI & integrations → Human Approvals**), and the agent repeats the call once approved. Approval rules, the two-person rule and operator groups work on every plan; hash-chained **evidence packs** (Basic and Scale) export every request and decision for audits.
 
 ## Public REST API
 
@@ -127,14 +136,17 @@ curl https://api.connectmq.com/v1/messages/read \
 | Messages | Publish, read for a few seconds, or stream (Server-Sent Events) | [Messages](https://docs.connectmq.com/api/messages) |
 | Access control | ACL settings and rules, check a publish or subscribe | [ACL](https://docs.connectmq.com/api/acl) |
 | Alerts | Alert rules, alerts, long-poll for new alerts, mark read or archived | [Alerts](https://docs.connectmq.com/api/alerts) |
-| Notification channels | Webhook channels for alert notifications | [Channels](https://docs.connectmq.com/api/notification-channels) |
+| Topic insights | Usual range per field, suggested alert rules, apply or dismiss | [Insights](https://docs.connectmq.com/api/insights) |
+| Notification channels | Webhook, Slack and Microsoft Teams channels for alert notifications | [Channels](https://docs.connectmq.com/api/notification-channels) |
 | Webhooks | Signed HTTP callbacks for workspace events | [Webhooks](https://docs.connectmq.com/api/webhooks) |
+| Governance & approvals | Approval requests, approval rules and dry-run check, audit log, team, client certificates | [Governance](https://docs.connectmq.com/api/governance) |
 
 Good to know:
 
 - **Publishing is fast.** The API keeps one connection per credential open while you publish (client ID `<credential client ID>_api`), so after the first call a publish takes about 0.1 s. Reads use `<credential client ID>_api-r1`. These connections are hidden from the device list unless you pass `includeApi=true`.
 - **Alert rules** take effect within about 30 seconds. Their conditions and messages use JSON payload fields such as `{temperature}`.
 - **Webhooks** send `alert.raised`, `client.connected` and `client.disconnected` events to your HTTPS endpoint, signed with HMAC-SHA256 (`X-ConnectMQ-Signature`).
+- **Held changes** return `202` with `code: "ApprovalRequired"`, the `approvalId`, `ruleName`, `risk` and `requiredApprovals`. Send `X-ConnectMQ-Reason` to tell approvers why; `POST /v1/approval-rules/check` tells you in advance whether a change would run, wait or be refused.
 
 Interactive reference: [api.connectmq.com/docs](https://api.connectmq.com/docs) · OpenAPI 3: [api.connectmq.com/openapi/v1.json](https://api.connectmq.com/openapi/v1.json)
 
@@ -200,7 +212,7 @@ mosquitto_pub -h broker.connectmq.com -p 1883 -t "your-project/sensors/temperatu
 | **Basic** | $39/mo | 1,000,000 / month | 100 | 256 KB |
 | **Scale** | $199/mo | 10,000,000 / month | 1,000 | 256 KB |
 
-Every plan includes dashboards, broker-side alert rules (Free 5, Basic 50, Scale unlimited) and topic insights: the 14-day usual range of each numeric field with one-tap alert suggestions (Free: up to 10 fields). Basic and Scale add per-topic ACL, 30-minute message history, ConnectMQ Edge, client certificates (mTLS), SSO and the audit log.
+Every plan includes dashboards, broker-side alert rules (Free 5, Basic 50, Scale unlimited) and topic insights: the 14-day usual range of each numeric field with one-tap alert suggestions (Free: up to 10 fields). Human approval for AI agent actions is on every plan. Basic and Scale add per-topic ACL, 30-minute message history, ConnectMQ Edge, client certificates (mTLS), SSO, the audit log and evidence packs.
 
 Basic and Scale are billed monthly: cancel anytime, 30-day money-back guarantee. Prices in USD, excluding VAT.
 
@@ -249,7 +261,9 @@ Install in Claude Code, for example: `/plugin marketplace add connectmq/hivemq-m
 ## Learn more
 
 - 🤖 [Agentic AI & MCP server](https://docs.connectmq.com/agentic-ai/overview)
+- 🛡️ [Human approval & AI governance](https://docs.connectmq.com/agentic-ai/ai-governance)
 - 🧾 [Public API reference](https://docs.connectmq.com/api/)
+- 🧭 [Tour of the console](https://docs.connectmq.com/getting-started/console-tour)
 - 📘 [Developer quickstart](https://connectmq.com/developers/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=learn)
 - 🔐 [Security](https://connectmq.com/security/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=learn)
 - 🔌 [Connectivity](https://connectmq.com/connectivity/?utm_source=github&utm_medium=profile&utm_campaign=github-profile&utm_content=learn)
